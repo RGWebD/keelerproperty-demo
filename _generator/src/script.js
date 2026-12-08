@@ -99,7 +99,7 @@ const gal=$('.gal');
 if(gal){$$('.chips [data-f]').forEach(c=>c.addEventListener('click',()=>{$$('.chips [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;$$('figure',gal).forEach(fg=>fg.classList.toggle('hide',f!=='all'&&!fg.dataset.cat.split(' ').includes(f)))}));}
 const lb=$('.tlb');
 if(lb){let list=[],k=0,last=null;const im=$('img',lb),cp=$('figcaption',lb);
-  const show=n=>{k=(n+list.length)%list.length;const b=list[k];im.src=b.dataset.full;im.alt=b.dataset.alt;cp.textContent=b.dataset.alt};
+  const show=n=>{k=(n+list.length)%list.length;const b=list[k];im.src=b.dataset.full;im.alt=b.dataset.alt;cp.textContent=b.dataset.alt;im.style.maxWidth='';im.onload=()=>{im.style.maxWidth=Math.min(im.naturalWidth,innerWidth*.94)+'px'}};
   const open=b=>{const scope=b.closest('[data-lbscope]')||document;list=$$('[data-full]',scope).filter(x=>!x.closest('.hide'));last=b;show(list.indexOf(b));lb.hidden=false;document.body.style.overflow='hidden';$('.x',lb).focus()};
   const close=()=>{lb.hidden=true;document.body.style.overflow='';im.removeAttribute('src');last&&last.focus()};
   $$('[data-full]').forEach(b=>b.addEventListener('click',()=>open(b)));

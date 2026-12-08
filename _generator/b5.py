@@ -5,7 +5,7 @@ rts="".join(f'<a class="rate" href="{u}" rel="noopener" target="_blank" data-r><
 rv=phero("reviews.html","The guest book",'Kind words ','from our couples',"Over the years, couples and guests have filled our guest book with memories of the bridge, the barn and the people who made their day easy.","barn-dance-wide")
 rv+=f'''<section class="sec sec--linen"><div class="wrap"><div class="ratings">{rts}</div>{sh("Signed with love",'Our <span class="script">guest book</span>',None,True)}{gbook(REVIEWS)}
 <div class="center" style="margin-top:50px"><a class="btn btn--ghost" href="{GMAPS}" rel="noopener" target="_blank">Read more on Google</a></div></div></section>'''
-rv+=cta("lake-redbarn","Write your own chapter","Come see why","Book a tour, stand on the bridge and picture your day.")
+rv+=cta("bridge-aisle","Write your own chapter","Come see why","Book a tour, stand on the bridge and picture your day.")
 rld={"review":[{"@type":"Review","author":{"@type":"Person","name":a},"reviewBody":t} for a,src,t,ti in REVIEWS]}
 page("reviews.html","Reviews | The Keeler Property Wedding Venue, Jacksonville FL",
  "Read reviews of The Keeler Property: 4.8 stars from 83 Google reviews. Couples love the covered bridge ceremonies, the red barn and the helpful staff.",rv,lds=[venue_ld(rld)])
@@ -13,9 +13,9 @@ page("reviews.html","Reviews | The Keeler Property Wedding Venue, Jacksonville F
 def slug(s): return re.sub(r'[^a-z]+','-',s.lower().replace('&amp;','and')).strip('-')
 jump="".join(f'<a href="#{slug(g)}">{g}</a>' for g,_ in FAQ)
 grp="".join(f'<div class="faqgrp" id="{slug(g)}"><h2>{g}</h2><div class="faq">{"".join(f"<details class=qa><summary>{q}</summary><div><p>{a}</p></div></details>" for q,a in qs)}</div></div>' for g,qs in FAQ)
-fq=phero("faq.html","Questions &amp; answers",'Frequently ','asked',"Round tables or square ones? What time should your event begin? We specialize in events and are here to answer any and all of your questions. Here are a few to get you started.","bridge-pines")
+fq=phero("faq.html","Questions &amp; answers",'Frequently ','asked',"Round tables or square ones? What time should your event begin? We specialize in events and are here to answer any and all of your questions. Here are a few to get you started.","bridge-vows")
 fq+=f'<section class="sec"><div class="narrow"><nav class="jump" aria-label="FAQ topics">{jump}</nav>{grp}</div></section>'
-fq+=cta("lake-panorama","Still wondering?","Ask us anything","Call or send a note, and we’ll be happy to help.")
+fq+=cta("bridge-ceremony","Still wondering?","Ask us anything","Call or send a note, and we’ll be happy to help.")
 fld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":html.unescape(q),"acceptedAnswer":{"@type":"Answer","text":html.unescape(a)}} for g,qs in FAQ for q,a in qs]}
 page("faq.html","FAQ | The Keeler Property Wedding &amp; Event Venue, Jacksonville FL",
  "Answers about The Keeler Property: capacity (300), pricing, what’s included, bridal suite, vendors, alcohol, music, hours, payment policy and tours.",fq,lds=[venue_ld(),fld])
@@ -38,9 +38,9 @@ vs+=f'''<section class="sec sec--linen" id="inquire"><div class="wrap visit"><di
 <div class="full"><button class="btn" type="submit">Send my inquiry</button><p class="formnote">This opens a pre-filled email to {EMAIL}. Prefer to talk? Call <a href="{TEL}">{PHONE}</a>.</p><p class="formnote" id="inqdone" hidden role="status">Your email app should open with everything filled in. Just press send!</p></div>
 </form></div>
 <aside class="vcard" data-r><h3>The Keeler Property</h3><a class="bigtel" href="{TEL}">{PHONE}</a>
-<dl><dt>Address</dt><dd>{ADDR1}<br>{CITY}, {ST} {ZIP}</dd><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd><dt>Tours</dt><dd>By appointment</dd><dt>Getting here</dt><dd>30 minutes from downtown Jacksonville, with easy access from I-10 and I-295. Several hotels are within 15 minutes.</dd></dl>
+<dl><dt>Address</dt><dd>{ADDR1}<br>{CITY}, {ST} {ZIP}</dd><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd><dt>Tours</dt><dd>By appointment</dd><dt>Dates</dt><dd>Call for date availability</dd><dt>Getting here</dt><dd>30 minutes from downtown Jacksonville, with easy access from I-10 and I-295. Several hotels are within 15 minutes.</dd></dl>
 <div class="ctas"><a class="btn btn--sm" href="{DIRS}" rel="noopener" target="_blank">Get directions</a><a class="btn btn--ghost btn--sm" href="{FB}" rel="noopener" target="_blank">Facebook</a></div>
 <iframe class="map" title="Map to The Keeler Property, 17255 Normandy Blvd, Jacksonville FL" src="{MAPEMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></aside></div></section>'''
-vs+=cta("lake-panorama","See you soon","We’ll leave the doors open","Treat your guests to a drive in the country, just 30 minutes from downtown Jacksonville.",btn2=(DIRS,"Get directions"))
+vs+=cta("lake-redbarn","See you soon","We’ll leave the doors open","Treat your guests to a drive in the country, just 30 minutes from downtown Jacksonville.",btn2=(DIRS,"Get directions"))
 page("visit.html","Plan a Visit &amp; Book a Tour | The Keeler Property, Jacksonville FL",
  "Book a tour of The Keeler Property, 17255 Normandy Blvd, Jacksonville FL 32234. Call (904) 535-7127 or send your date and guest count. Tours by appointment.",vs,lds=[venue_ld()])

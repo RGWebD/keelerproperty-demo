@@ -68,6 +68,7 @@ FAQ=[
  ("What does the venue rental include?","The covered bridge for your ceremony, the red barn for your reception, the bridal suite, a parking attendant and a one-hour rehearsal."),
  ("What is your payment policy?","One-third of the payment is due to reserve your date. The remaining balance is due 30 days before the event."),
  ("What are the event hours?","Wedding hours are Friday and Saturday from 11:00 a.m. to 11:00 p.m., and Sunday from 12:00 p.m. to 10:00 p.m. Hours for other events are set when you book."),
+ ("Is my date available?","Call for date availability at (904) 535-7127, or send us your date through our inquiry form."),
 ]),
 ("Vendors &amp; policies",[
  ("Can we bring our own vendors?","Absolutely, as long as the companies you choose to work with are properly licensed and insured."),

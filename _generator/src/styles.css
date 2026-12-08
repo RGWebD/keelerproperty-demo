@@ -470,3 +470,26 @@ kbd{font:500 .8em var(--sans);border:1px solid rgba(255,255,255,.3);border-radiu
 .hero h1 .script{color:var(--gold-l);text-shadow:0 2px 18px rgba(0,0,0,.55)}
 @media (max-width:700px){.hero::after{background:linear-gradient(180deg,rgba(20,14,10,.35) 0%,rgba(20,14,10,.55) 40%,rgba(20,14,10,.7) 100%)}}
 .hero h1 .script{margin-top:.22em}
+.hero h1 .nw{white-space:nowrap}
+/* r3: hero arch + real weddings mosaic */
+.hero__side{display:flex;flex-direction:column;align-items:flex-end;gap:18px}
+.hero__arch{margin:0;width:min(30vw,400px);aspect-ratio:3/4;border-radius:999px 999px 6px 6px;overflow:hidden;position:relative;box-shadow:0 40px 80px -30px rgba(0,0,0,.65),0 0 0 6px rgba(251,248,242,.14),0 0 0 7px rgba(226,200,146,.55)}
+.hero__arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero__arch figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;text-align:center;font:italic 500 1rem/1.2 var(--serif);color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+@media (max-width:860px){.hero__arch{display:none}.hero__side{align-items:flex-start}}
+.rw__grid{columns:4 230px;column-gap:14px}
+.rw__i{margin:0 0 14px;break-inside:avoid;position:relative;overflow:hidden;border-radius:3px;background:var(--linen);box-shadow:0 14px 34px -22px rgba(42,34,29,.6)}
+.rw__i img{width:100%;display:block;transition:transform 1s var(--ease)}
+.rw__i:hover img{transform:scale(1.04)}
+.rw__i button{all:unset;display:block;cursor:zoom-in}
+.rw__i button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+@media (max-width:700px){.rw__grid{columns:2 140px;column-gap:10px}.rw__i{margin-bottom:10px}}
+.rw__grid{columns:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;grid-auto-flow:dense;gap:14px}
+.rw__i{margin:0;grid-row:span 2}
+.rw__i.t{grid-row:span 3}
+.rw__i.w{grid-row:span 2}
+.rw__i.s{grid-row:span 2}
+.rw__i button,.rw__i img{width:100%;height:100%}
+.rw__i img{object-fit:cover}
+@media (max-width:900px){.rw__grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:140px}}
+@media (max-width:700px){.rw__grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px;gap:10px}}

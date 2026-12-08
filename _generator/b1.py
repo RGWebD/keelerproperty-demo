@@ -46,6 +46,7 @@ def venue_ld(extra=None):
        "image":[BASE+"img/bridge-aisle.webp",BASE+"img/lake-redbarn.webp",BASE+"img/barn-draped.webp"],"telephone":"+1-904-535-7127","email":EMAIL,
        "address":{"@type":"PostalAddress","streetAddress":ADDR1,"addressLocality":CITY,"addressRegion":ST,"postalCode":ZIP,"addressCountry":"US"},
        "geo":{"@type":"GeoCoordinates","latitude":LAT,"longitude":LNG},"hasMap":GMAPS,"maximumAttendeeCapacity":300,"priceRange":"$$",
+       "founder":{"@type":"Person","name":"Jennifer Keeler","jobTitle":"Owner"},
        "amenityFeature":[{"@type":"LocationFeatureSpecification","name":n,"value":True} for n in ["Covered bridge ceremony site","9,500 sq ft barn","Lake","Bridal suite","Parking","Wheelchair accessible","Restrooms"]],
        "aggregateRating":{"@type":"AggregateRating","ratingValue":RATING,"reviewCount":RCOUNT,"bestRating":5},
        "sameAs":[FB,GMAPS,WW,KNOT,HCTG]}
@@ -61,7 +62,7 @@ def head(fn,title,desc,og="og.jpg",lds=(),preload=None):
     ldtxt="".join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>\n' for x in lds)
     pl=f'<link rel="preload" as="image" href="img/{preload}.webp" imagesrcset="img/{preload}-sm.webp 800w, img/{preload}.webp {D[preload]["w"]}w" imagesizes="100vw">' if preload and D[preload]["sm"] else ""
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
+<meta name="robots" content="noindex, nofollow"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}img/{og}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{BASE}img/{og}">
 <meta name="theme-color" content="#8C2D25"><link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -87,6 +88,14 @@ def cta(photo,script,title,text,pos=None,btn2=None):
     b2=btn2 or (f"{TEL}",f"Call {PHONE}")
     return f'''<section class="cta"><div class="cta__bg">{img(photo,"",sizes="100vw",pos=pos)}</div><canvas aria-hidden="true"></canvas>
 <div class="std" data-r><span class="script">{script}</span><h2>{title}</h2><p>{text}</p><div class="ctas"><a class="btn btn--light" href="visit.html#inquire">Book a Tour</a><a class="btn btn--ghost btn--onDark" href="{b2[0]}">{b2[1]}</a></div></div></section>'''
+RWALL=["rw-navy-walk","rw-bw-dance","rw-sparkler-walk","window-bride","rw-bride-mom","rw-puppy","rw-bridesmaids","rw-party-barn","rw-altar","rw-aisle-dad","rw-family-steps","rw-suite","rw-ceremony-wide","rw-party-wide"]
+def realweddings(names,head=("Real weddings",'Celebrated <span class="script">at Keeler</span>',"Happy couples, bridal parties and big moments from past celebrations here."),cls="",more=True):
+    def oc(n):
+        d=D[n]; r=d["w"]/d["h"]
+        return "t" if r<0.85 else ("w" if r>1.25 else "s")
+    items="".join(f'<figure class="rw__i {oc(n)}"><button type="button" data-full="img/{n}.webp" data-alt="{html.escape(alt(n),quote=True)}" aria-label="Enlarge: {html.escape(alt(n),quote=True)}">{img(n,sizes="(max-width:700px) 46vw, 340px")}</button></figure>' for n in names)
+    mb='<div class="center" style="margin-top:36px"><a class="btn btn--ghost" href="gallery.html#real-weddings">See more real weddings</a></div>' if more else ""
+    return f'''<section class="sec sec--linen rw {cls}" id="real-weddings" data-lbscope><div class="wrap">{sh(head[0],head[1],head[2],True)}<div class="rw__grid">{items}</div>{mb}</div></section>'''
 def gbook(rs,cls="gb"):
     out=[]
     for a,src,t,ti in rs:

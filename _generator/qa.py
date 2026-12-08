@@ -21,7 +21,7 @@ async def main():
           pg.on('pageerror',lambda e:errs.append(str(e)[:120]));pg.on('console',lambda m:errs.append(m.text[:120]) if m.type=='error' else None)
           pg.on('response',lambda r:bad.append(f'{r.status} {r.url}') if r.status>=400 and not r.url.endswith('404.html') and not r.url.endswith('nope.html') else None)
           await pg.goto(B+P,wait_until='load');await scroll(pg)
-          r=await pg.evaluate('''()=>{const imgs=[...document.images];const broken=imgs.filter(i=>i.complete&&i.naturalWidth==0).map(i=>i.getAttribute('src'));
+          r=await pg.evaluate('''()=>{const imgs=[...document.images];const broken=imgs.filter(i=>i.complete&&i.naturalWidth==0&&!i.closest('.tlb')).map(i=>i.getAttribute('src'));
            const srcs=imgs.filter(i=>!i.closest('.portal__slides,.tlb,.pano,.toggle,[hidden]')).map(i=>(i.currentSrc||i.src).split('/').pop().replace('-sm',''));
            const dup=srcs.filter((s,k)=>srcs.indexOf(s)!=k);
            const sw=document.documentElement.scrollWidth;
