@@ -61,7 +61,7 @@ for fn in os.listdir(OUT):
     t=open(f"{OUT}/{fn}").read()
     body=re.sub(r'<script type="application/ld\+json">.*?</script>','',t,flags=re.S)
     vis=re.sub(r'<[^>]+>',' ',body)
-    for pat in [r'per their',r'from their site',r'their website',r'according to',r'please confirm current pricing',r'thekeelerproperty\.com',r'\{[A-Z_]+\}',r'Diana',r'\bJennifer\b',r'Fanning',r'only covered bridge',r'574-4040',r'Janie',r'expert']:
+    for pat in [r'per their',r'from their site',r'their website',r'according to',r'please confirm current pricing',r'thekeelerproperty\.com',r'\{[A-Z_]+\}',r'only covered bridge',r'574-4040',r'expert']+([l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'bans.local')) if l.strip()] if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'bans.local')) else []):
         if re.search(pat,vis,re.I): bad.append((fn,pat))
     ids=re.findall(r'\sid="([^"]+)"',t); d=[i for i in set(ids) if ids.count(i)>1]
     if d: bad.append((fn,"dup ids "+",".join(d)))
