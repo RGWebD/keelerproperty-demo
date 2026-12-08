@@ -20,7 +20,7 @@ Image.open(f"{OUT}/img/icon-512.png").save(f"{OUT}/favicon.ico",sizes=[(16,16),(
 for fn,h in PAGES_OUT.items(): open(f"{OUT}/{fn}","w").write(h)
 # 404 with absolute paths
 nf_main=f'''<section class="nf"><div><svg viewBox="0 0 360 160" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 150h340"/><path d="M60 150V70l120-50 120 50v80"/><path d="M100 150V86l80-32 80 32v64" stroke-dasharray="5 6"/><path d="M40 78 180 18l140 60"/><circle cx="92" cy="104" r="4" fill="#F2C46A" stroke="none"/><circle cx="268" cy="104" r="4" fill="#F2C46A" stroke="none"/></svg>
-<p class="eyebrow" style="justify-content:center">404 · Wrong turn</p><h1>This path doesn’t lead <span class="script">to the bridge</span></h1><p class="lede" style="margin:0 auto 28px">The page you were looking for has wandered off into the pines. Let’s get you back to the property.</p>
+<p class="eyebrow" style="justify-content:center;display:flex;width:max-content;margin:0 auto 14px">404 · Wrong turn</p><h1>This path doesn’t lead <span class="script">to the bridge</span></h1><p class="lede" style="margin:0 auto 28px">The page you were looking for has wandered off into the pines. Let’s get you back to the property.</p>
 <div class="ctas" style="justify-content:center"><a class="btn" href="index.html">Back to the bridge</a><a class="btn btn--ghost" href="visit.html#inquire">Book a Tour</a></div></div></section>'''
 nf=head("404.html","Page not found | The Keeler Property","This page doesn’t lead to the bridge.")+nav("404.html")+f'<main id="main">{nf_main}</main>'+footer()+'<script src="script.js" defer></script></body></html>'
 nf=nf.replace('<link rel="canonical" href="https://rgwebd.github.io/keelerproperty-demo/404.html">','<meta name="robots" content="noindex">')

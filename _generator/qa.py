@@ -1,7 +1,7 @@
 import asyncio,sys,json
 from playwright.async_api import async_playwright
 B=sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:18637/"; TAG=sys.argv[2] if len(sys.argv)>2 else 'qa'
-PAGES=['index.html','property.html','weddings.html','pricing.html','gallery.html','reviews.html','faq.html','visit.html','events.html','404.html']
+PAGES=['index.html','property.html','weddings.html','pricing.html','gallery.html','reviews.html','faq.html','visit.html','events.html','nope.html']
 S='/workspace/keeler-web19/shots/'
 async def scroll(pg):
   h=await pg.evaluate('document.body.scrollHeight');y=0
@@ -19,7 +19,7 @@ async def main():
         for P in PAGES:
           pg=await c.new_page();errs=[];bad=[]
           pg.on('pageerror',lambda e:errs.append(str(e)[:120]));pg.on('console',lambda m:errs.append(m.text[:120]) if m.type=='error' else None)
-          pg.on('response',lambda r:bad.append(f'{r.status} {r.url}') if r.status>=400 and not r.url.endswith('404.html') else None)
+          pg.on('response',lambda r:bad.append(f'{r.status} {r.url}') if r.status>=400 and not r.url.endswith('404.html') and not r.url.endswith('nope.html') else None)
           await pg.goto(B+P,wait_until='load');await scroll(pg)
           r=await pg.evaluate('''()=>{const imgs=[...document.images];const broken=imgs.filter(i=>i.complete&&i.naturalWidth==0).map(i=>i.getAttribute('src'));
            const srcs=imgs.filter(i=>!i.closest('.portal__slides,.tlb,.pano,.toggle,[hidden]')).map(i=>(i.currentSrc||i.src).split('/').pop().replace('-sm',''));

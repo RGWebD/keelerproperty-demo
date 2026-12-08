@@ -50,7 +50,7 @@ GAL=[("bridge-aisle","bridge"),("lake-couple","lake couples"),("barn-draped","ba
 chips=[("all","All"),("bridge","Covered bridge"),("barn","Red barn"),("lake","Lake &amp; grounds"),("couples","Couples"),("details","Details")]
 ch="".join(f'<button type="button" class="tab" data-f="{k}" aria-pressed="{"true" if k=="all" else "false"}">{l}</button>' for k,l in chips)
 gi="".join(f'<figure data-cat="{c}"><button type="button" data-full="img/{n}.webp" data-alt="{html.escape(alt(n),quote=True)}" aria-label="Enlarge: {html.escape(alt(n),quote=True)}">{img(n,sizes="(max-width:700px) 92vw, 400px",lazy=i>5)}</button></figure>' for i,(n,c) in enumerate(GAL))
-gal=phero("gallery.html","The album",'The ','gallery',"Real weddings and celebrations at The Keeler Property: the covered bridge, the red barn, the lake and the little details in between.","barn-night",ctas=False)
+gal=phero("gallery.html","The album",'The ','gallery',"Real weddings and celebrations at The Keeler Property: the covered bridge, the red barn, the lake and the little details in between.","bridge-vows",ctas=False)
 gal+=f'''<section class="sec" data-lbscope><div class="wrap"><div class="chips" role="group" aria-label="Filter photos">{ch}</div><div class="gal">{gi}</div>
 <p class="credit">Photography by The Capps.co, Sydney Hodges Photography, Tonya Beaver Photography and our couples and guests.</p></div></section>'''
 gal+=cta("lake-panorama","Picture yourself here","Your photos are next","Come see the light on the lake and the bridge for yourself. Tours are by appointment.")+LB
